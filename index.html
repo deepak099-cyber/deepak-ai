@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepak AI</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#0b0b0f;
+  color:white;
+  min-height:100vh;
+}
+
+.header{
+  text-align:center;
+  padding:25px 15px;
+  border-bottom:1px solid #292929;
+}
+
+.header h1{
+  font-size:30px;
+  color:#00e5ff;
+}
+
+.header p{
+  color:#999;
+  margin-top:7px;
+}
+
+.chat{
+  max-width:700px;
+  margin:auto;
+  padding:20px;
+  min-height:65vh;
+}
+
+.message{
+  padding:14px 16px;
+  border-radius:15px;
+  margin:12px 0;
+  max-width:85%;
+  line-height:1.5;
+}
+
+.ai{
+  background:#191922;
+  border:1px solid #29293a;
+}
+
+.user{
+  background:#0066ff;
+  margin-left:auto;
+}
+
+.input-area{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#0b0b0f;
+  padding:15px;
+  border-top:1px solid #292929;
+}
+
+.input-box{
+  max-width:700px;
+  margin:auto;
+  display:flex;
+  gap:10px;
+}
+
+input{
+  flex:1;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #444;
+  background:#17171d;
+  color:white;
+  outline:none;
+  font-size:16px;
+}
+
+button{
+  padding:0 20px;
+  border:none;
+  border-radius:12px;
+  background:#00c8ff;
+  color:#001018;
+  font-weight:bold;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>🤖 DEEPAK AI</h1>
+  <p>Your Personal AI Assistant</p>
+</div>
+
+<div class="chat" id="chat">
+  <div class="message ai">
+    👋 Hello! Main Deepak AI hoon.<br>
+    Mujhse kuch bhi poochho!
+  </div>
+</div>
+
+<div class="input-area">
+  <div class="input-box">
+    <input id="question" type="text" placeholder="Ask anything...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+function sendMessage(){
+
+  const input = document.getElementById("question");
+  const chat = document.getElementById("chat");
+  const question = input.value.trim();
+
+  if(question === "") return;
+
+  chat.innerHTML += `
+    <div class="message user">
+      ${question}
+    </div>
+  `;
+
+  input.value = "";
+
+  setTimeout(() => {
+
+    chat.innerHTML += `
+      <div class="message ai">
+        🤖 Demo AI: Aapka message receive ho gaya!<br><br>
+        Ab next step me hum real AI API connect karenge.
+      </div>
+    `;
+
+    chat.scrollTop = chat.scrollHeight;
+
+  }, 700);
+}
+</script>
+
+</body>
+</html>
